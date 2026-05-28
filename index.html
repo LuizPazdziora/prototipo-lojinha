@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lojinha Compre Facil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <button class="icon-button back-button" type="button" aria-label="Voltar" data-action="back">
+        <span aria-hidden="true">&lsaquo;</span>
+      </button>
+
+      <button class="brand-button" type="button" data-view-link="home" aria-label="Ir para a pagina inicial">
+        <img class="brand-logo" src="assets/logo.png" alt="Lojinha Compre Facil" />
+      </button>
+
+      <nav class="desktop-nav" aria-label="Categorias">
+        <button type="button" data-category-link="feminino">Feminino</button>
+        <button type="button" data-category-link="masculino">Masculino</button>
+        <button type="button" data-view-link="catalog">Novidades</button>
+      </nav>
+
+      <form class="search-form" role="search">
+        <label class="sr-only" for="site-search">Buscar produtos</label>
+        <input id="site-search" name="q" type="search" placeholder="Buscar roupas" autocomplete="off" />
+      </form>
+
+      <div class="header-actions">
+        <button class="image-button" type="button" data-view-link="account" aria-label="Minha conta">
+          <img src="assets/icon-user.png" alt="" />
+        </button>
+        <button class="image-button cart-button" type="button" data-view-link="cart" aria-label="Carrinho">
+          <img src="assets/icon-cart.png" alt="" />
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view is-active" id="view-home" aria-labelledby="home-title">
+        <div class="hero">
+          <img src="assets/hero-runway.png" alt="Modelos usando looks variados de moda feminina e masculina" />
+          <div class="hero-panel">
+            <p class="eyebrow">Colecao editada</p>
+            <h1 id="home-title">Vista o que combina com quem voce quer ser.</h1>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-view-link="catalog">Ver tudo</button>
+              <button class="secondary-button" type="button" data-category-link="feminino">Comprar feminino</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-block" aria-labelledby="featured-title">
+          <div class="section-heading">
+            <p class="eyebrow">Escolhas rapidas</p>
+            <h2 id="featured-title">Produtos em destaque</h2>
+          </div>
+          <div class="featured-grid" data-featured-products></div>
+        </section>
+
+        <section class="statement-band">
+          <p>Vista o que combina com quem voce quer ser.</p>
+        </section>
+
+        <section class="section-block" aria-labelledby="categories-title">
+          <div class="section-heading">
+            <p class="eyebrow">Compre por area</p>
+            <h2 id="categories-title">Categorias</h2>
+          </div>
+          <div class="category-grid">
+            <button class="category-tile" type="button" data-category-link="feminino">
+              <img src="assets/banner-feminino.png" alt="" />
+              <span>Roupas femininas</span>
+            </button>
+            <button class="category-tile" type="button" data-category-link="masculino">
+              <img src="assets/banner-masculino.png" alt="" />
+              <span>Roupas masculinas</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="service-strip" aria-label="Beneficios da loja">
+          <div>
+            <strong>Troca facil</strong>
+            <span>7 dias para decidir</span>
+          </div>
+          <div>
+            <strong>Frete calculado</strong>
+            <span>Entrega para todo o Brasil</span>
+          </div>
+          <div>
+            <strong>Pagamento seguro</strong>
+            <span>Pix, boleto ou cartao</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-catalog" aria-labelledby="catalog-title">
+        <div class="page-shell">
+          <div class="section-heading centered">
+            <p class="eyebrow" data-catalog-eyebrow>Catalogo</p>
+            <h1 id="catalog-title" data-catalog-title>Todos os produtos</h1>
+          </div>
+          <div class="catalog-tools">
+            <div class="segmented-control" aria-label="Filtrar por categoria">
+              <button type="button" data-filter="all" class="is-selected">Tudo</button>
+              <button type="button" data-filter="feminino">Feminino</button>
+              <button type="button" data-filter="masculino">Masculino</button>
+            </div>
+            <select data-sort aria-label="Ordenar produtos">
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor preco</option>
+              <option value="price-desc">Maior preco</option>
+            </select>
+          </div>
+          <div class="product-grid" data-catalog-products></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-product" aria-labelledby="product-title">
+        <div class="product-detail" data-product-detail></div>
+      </section>
+
+      <section class="view" id="view-cart" aria-labelledby="cart-title">
+        <div class="page-shell narrow">
+          <div class="section-heading centered">
+            <p class="eyebrow">Sacola</p>
+            <h1 id="cart-title">Carrinho</h1>
+          </div>
+          <div class="checkout-steps" aria-label="Etapas da compra">
+            <span class="is-current">Carrinho</span>
+            <span>Entrega</span>
+            <span>Pagamento</span>
+            <span>Confirmacao</span>
+          </div>
+          <div class="cart-layout">
+            <div class="cart-items" data-cart-items></div>
+            <aside class="order-summary" data-cart-summary></aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-checkout" aria-labelledby="checkout-title">
+        <div class="page-shell">
+          <div class="section-heading centered">
+            <p class="eyebrow">Finalizar compra</p>
+            <h1 id="checkout-title">Dados de entrega e pagamento</h1>
+          </div>
+          <div class="checkout-steps" aria-label="Etapas da compra">
+            <span>Carrinho</span>
+            <span class="is-current">Entrega</span>
+            <span class="is-current">Pagamento</span>
+            <span>Confirmacao</span>
+          </div>
+          <form class="checkout-form" data-checkout-form>
+            <fieldset>
+              <legend>Contato</legend>
+              <label>
+                Nome
+                <input name="name" value="Lipe Borges" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" value="lingungu@gmail.com" required />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Entrega</legend>
+              <label>
+                CEP
+                <input name="cep" value="04018033" inputmode="numeric" required />
+              </label>
+              <label>
+                Numero
+                <input name="number" value="1002" required />
+              </label>
+              <label>
+                Complemento
+                <input name="complement" value="apto 203" />
+              </label>
+              <label class="span-2">
+                Endereco
+                <input name="address" value="Avenida dos Carinas 75 - Sao Paulo, SP" required />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Forma de pagamento</legend>
+              <div class="payment-options">
+                <label><input type="radio" name="payment" value="Pix" checked /> Pix</label>
+                <label><input type="radio" name="payment" value="Credito" /> Credito</label>
+                <label><input type="radio" name="payment" value="Boleto" /> Boleto</label>
+              </div>
+              <label class="span-2">
+                Numero do cartao
+                <input name="card" inputmode="numeric" placeholder="0000 0000 0000 0000" />
+              </label>
+              <label>
+                Vencimento
+                <input name="expiry" placeholder="MM/AA" />
+              </label>
+              <label>
+                CVV
+                <input name="cvv" inputmode="numeric" placeholder="123" />
+              </label>
+            </fieldset>
+
+            <aside class="order-summary checkout-summary" data-checkout-summary></aside>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="view-account" aria-labelledby="account-title">
+        <div class="account-page">
+          <div class="account-panel">
+            <img src="assets/icon-user.png" alt="" />
+            <div class="section-heading">
+              <p class="eyebrow">Minha conta</p>
+              <h1 id="account-title">Entrar ou continuar compra</h1>
+            </div>
+            <form class="account-form">
+              <label>
+                Nome
+                <input value="Lipe Borges" />
+              </label>
+              <label>
+                Email
+                <input type="email" value="lingungu@gmail.com" />
+              </label>
+              <label>
+                Senha
+                <input type="password" value="123456789012" />
+              </label>
+              <button class="primary-button wide" type="button" data-view-link="checkout">Continuar compra</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-success" aria-labelledby="success-title">
+        <div class="success-page">
+          <div class="checkout-steps" aria-label="Etapas da compra">
+            <span>Carrinho</span>
+            <span>Entrega</span>
+            <span>Pagamento</span>
+            <span class="is-current">Confirmacao</span>
+          </div>
+          <div class="success-message">
+            <p class="eyebrow">Pagamento aprovado</p>
+            <h1 id="success-title">Muito obrigado pela sua compra!</h1>
+            <p>Sua confianca significa muito para nos. Preparamos seu pedido e enviaremos as atualizacoes por email.</p>
+            <button class="primary-button" type="button" data-action="new-order">Comprar novamente</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand" aria-label="Lojinha Compre Facil">
+        <strong>lojinha</strong>
+        <span>COMPRE FACIL</span>
+      </div>
+      <p>um projeto criado por Anna Farlepa</p>
+    </footer>
+
+    <template id="empty-cart-template">
+      <div class="empty-state">
+        <h2>Sua sacola esta vazia</h2>
+        <p>Escolha uma peca para continuar a compra.</p>
+        <button class="primary-button" type="button" data-view-link="catalog">Ver produtos</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
