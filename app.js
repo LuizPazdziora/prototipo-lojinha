@@ -6,7 +6,7 @@ const products = [
     price: 100,
     image: "assets/female-vestido.png",
     accent: "feminino",
-    description: "Vestido justo em malha com toque macio, ideal para eventos casuais e saidas a noite.",
+    description: "Vestido justo em malha com toque macio, ideal para eventos casuais e saídas à noite.",
     sizes: ["P", "M", "G"],
     featured: true,
   },
@@ -17,7 +17,7 @@ const products = [
     price: 80,
     image: "assets/female-saia.png",
     accent: "feminino",
-    description: "Saia plissada com cintura confortavel e caimento leve para compor looks versateis.",
+    description: "Saia plissada com cintura confortável e caimento leve para compor looks versáteis.",
     sizes: ["P", "M", "G"],
     featured: false,
   },
@@ -39,18 +39,18 @@ const products = [
     price: 100,
     image: "assets/male-estampa.png",
     accent: "masculino",
-    description: "Camiseta preta de algodao com estampa frontal, feita para um visual urbano.",
+    description: "Camiseta preta de algodão com estampa frontal, feita para um visual urbano.",
     sizes: ["P", "M", "G", "GG"],
     featured: true,
   },
   {
     id: "camiseta-preta-basica",
-    name: "Camiseta preta basica",
+    name: "Camiseta preta básica",
     category: "masculino",
     price: 80,
     image: "assets/male-basica.png",
     accent: "masculino",
-    description: "Basica essencial em malha respiravel, com corte reto para usar todos os dias.",
+    description: "Básica essencial em malha respirável, com corte reto para usar todos os dias.",
     sizes: ["P", "M", "G", "GG"],
     featured: false,
   },
@@ -61,7 +61,7 @@ const products = [
     price: 230,
     image: "assets/male-social.png",
     accent: "masculino",
-    description: "Peca inspirada no visual do Figma: gola alta, tecido leve e acabamento elegante.",
+    description: "Peça com gola alta, tecido leve e acabamento elegante.",
     sizes: ["P", "M", "G"],
     featured: true,
   },
@@ -185,7 +185,7 @@ function renderCatalog() {
     masculino: "Area masculina",
   };
   catalogTitle.textContent = titleByCategory[state.category];
-  catalogEyebrow.textContent = state.category === "all" ? "Catalogo" : "Categoria";
+  catalogEyebrow.textContent = state.category === "all" ? "Catálogo" : "Categoria";
   document.querySelectorAll("[data-filter]").forEach((button) => {
     button.classList.toggle("is-selected", button.dataset.filter === state.category);
   });
